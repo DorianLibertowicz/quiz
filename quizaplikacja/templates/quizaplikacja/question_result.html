@@ -1,0 +1,14 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; background: white; padding: 40px; border-radius: 20px; text-align: center;">
+    <h2>Wynik dla: {{ question.text }}</h2>
+    <p>Twoja odpowiedź: <strong>{{ user_answer }}</strong></p>
+    {% if correct %}
+        <div style="color: #27ae60; font-size: 1.5em; font-weight: bold;">🎉 Dobra odpowiedź!</div>
+    {% else %}
+        <div style="color: #e74c3c; font-size: 1.5em; font-weight: bold;">❌ Błąd! Poprawna to: {{ question.answer }}</div>
+    {% endif %}
+    <br>
+    <a href="{% url 'question_of_the_day' %}" style="display: inline-block; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 5px;">Następne pytanie</a>
+</div>
+{% endblock %}

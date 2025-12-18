@@ -1,0 +1,17 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="background: white; padding: 20px; border-radius: 10px;">
+    <h2>Pula pytań</h2>
+    {% for q in questions %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+        <span>{{ q.text }}</span>
+        {% if user.is_authenticated %}
+        <div>
+            <a href="{% url 'edit_question' q.id %}" style="color: #f1c40f; text-decoration: none; font-weight: bold; margin-right: 10px;">✏️ Edytuj</a>
+            <a href="{% url 'delete_question' q.id %}" onclick="return confirm('Usunąć?')" style="color: #e74c3c; text-decoration: none; font-weight: bold;">🗑️ Usuń</a>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

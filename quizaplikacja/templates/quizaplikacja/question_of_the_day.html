@@ -1,0 +1,23 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="background: white; padding: 30px; border-radius: 15px; max-width: 600px; margin: auto; text-align: center;">
+    {% if error %}
+        <h2 style="color: #e74c3c;">{{ error }}</h2>
+    {% else %}
+        <h2 style="color: #2d3436; margin-bottom: 25px;">{{ question.text }}</h2>
+        <form method="post" action="{% url 'question_of_the_day' %}">
+            {% csrf_token %}
+            <input type="hidden" name="question_id" value="{{ question.id }}">
+            
+            <div style="display: grid; gap: 10px; margin-bottom: 20px;">
+                {% for choice in choices %}
+                <button type="submit" name="answer" value="{{ choice }}" 
+                        style="padding: 15px; background: #f8f9fa; border: 2px solid #6c5ce7; border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.3s;">
+                    {{ choice }}
+                </button>
+                {% endfor %}
+            </div>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

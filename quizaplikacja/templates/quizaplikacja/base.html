@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz App</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            margin: 0; 
+            min-height: 100vh; 
+        }
+        nav { 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 15px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 20px; 
+            backdrop-filter: blur(5px); 
+        }
+        nav a, nav button { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            transition: 0.3s; 
+            font-family: inherit;
+            font-size: 16px;
+        }
+        nav a:hover, nav button:hover { 
+            background: rgba(255, 255, 255, 0.2); 
+        }
+        nav button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 20px; 
+        }
+        /* Styl dla przycisku dodawania, żeby się wyróżniał */
+        .btn-add { 
+            background: #f1c40f; 
+            color: #2d3436 !important; 
+        }
+        .btn-reg { 
+            background: #2ecc71; 
+            color: white !important; 
+        }
+        .btn-logout { 
+            color: #ff7675 !important; 
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'question_of_the_day' %}">🏠 Menu</a>
+        <a href="{% url 'questions_list' %}">📚 Pula Pytań</a>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'add_question' %}" class="btn-add">➕ Dodaj Pytanie</a>
+            
+            <span style="color: #f1c40f; font-weight: bold;">👤 {{ user.username }}</span>
+            
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Wyloguj</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Zaloguj</a>
+            <a href="{% url 'register' %}" class="btn-reg">Zarejestruj się</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

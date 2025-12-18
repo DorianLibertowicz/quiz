@@ -1,0 +1,27 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="background: white; padding: 30px; border-radius: 15px; max-width: 600px; margin: auto;">
+    <h2 style="color: #6c5ce7; text-align: center;">➕ Dodaj nowe pytanie</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label>Treść pytania:</label>
+            <input type="text" name="text" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" required>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label><strong>Opcje odpowiedzi (4 pola):</strong></label>
+            {% for i in range %}
+            <input type="text" name="choices" placeholder="Opcja {{ i }}" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px;" required>
+            {% endfor %}
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="color: #27ae60; font-weight: bold;">Poprawna odpowiedź (musi być identyczna jak jedna z opcji):</label>
+            <input type="text" name="answer" style="width: 100%; padding: 10px; border: 2px solid #27ae60; border-radius: 5px;" required>
+        </div>
+        
+        <button type="submit" style="background: #27ae60; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer;">Zapisz Pytanie</button>
+    </form>
+</div>
+{% endblock %}

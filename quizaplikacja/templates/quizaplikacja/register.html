@@ -1,0 +1,18 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="background: white; padding: 30px; border-radius: 15px; max-width: 400px; margin: auto;">
+    <h2 style="color: #6c5ce7; text-align: center;">Tworzenie konta</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" style="background: #2ecc71; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; cursor: pointer; font-size: 16px;">
+            Załóż konto
+        </button>
+    </form>
+    <p style="text-align: center; margin-top: 15px;">
+        Masz już konto? <a href="{% url 'login' %}">Zaloguj się</a>
+    </p>
+</div>
+{% endblock %}

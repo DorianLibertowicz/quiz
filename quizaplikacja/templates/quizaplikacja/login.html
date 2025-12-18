@@ -1,0 +1,12 @@
+{% extends "quizaplikacja/base.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">🔑 Logowanie</h2>
+    <form method="post">
+        {% csrf_token %}
+        <style>input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }</style>
+        {{ form.as_p }}
+        <button type="submit" style="width: 100%; padding: 12px; background: #6c5ce7; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">Zaloguj</button>
+    </form>
+</div>
+{% endblock %}
